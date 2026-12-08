@@ -19,6 +19,9 @@ export interface Place {
   photoSource: string;
   source: string;
   manager?: string;
+  managerSource?: string;
+  history?: string;
+  detailPhoto?: { image: string; caption: string; source: string };
   hours?: string;
   fee?: string;
 }
@@ -54,7 +57,10 @@ export const places: Place[] = [
     "caption": "Sangeh Monkey Forest di Sangeh",
     "image": "/images/sekitar/sangeh-monkey-forest.webp",
     "photoSource": "https://ca.hotels.com/go/indonesia/sangeh-monkey-forest",
-    "source": "https://ca.hotels.com/go/indonesia/sangeh-monkey-forest"
+    "source": "https://ca.hotels.com/go/indonesia/sangeh-monkey-forest",
+    "manager": "Pemerintah Kabupaten Badung dan Desa Adat Sangeh bekerja sama untuk pengelolaan tempat rekreasi Alas Pala Sangeh.",
+    "managerSource": "https://bpkad.badungkab.go.id/storage/bpkad/file/Buku%20II%20LKPD%20Badung%20TA%202023.pdf#page=22",
+    "history": "Kunjungan wisata sudah berlangsung sejak dekade 1990-an. Pengelolaan wisata mulai ditata lebih formal pada dekade berikutnya."
   },
   {
     "slug": "nungnung-waterfall",
@@ -79,7 +85,9 @@ export const places: Place[] = [
     "caption": "Air Terjun Nungnung di Pelaga",
     "image": "/images/sekitar/nungnung-waterfall.webp",
     "photoSource": "https://www.thecommonwanderer.com/blog/nungnung-waterfall-bali-guide",
-    "source": "https://www.thecommonwanderer.com/blog/nungnung-waterfall-bali-guide"
+    "source": "https://www.thecommonwanderer.com/blog/nungnung-waterfall-bali-guide",
+    "manager": "Pemerintah Kabupaten Badung dan Desa Adat Nungnung bekerja sama untuk pengelolaan daya tarik wisata di pintu Air Terjun Nungnung.",
+    "managerSource": "https://bpkad.badungkab.go.id/storage/bpkad/file/Buku%20II%20LKPD%20Badung%20TA%202023.pdf#page=22"
   },
   {
     "slug": "museum-manusa-yadnya",
@@ -105,7 +113,14 @@ export const places: Place[] = [
     "image": "/images/sekitar/museum-manusa-yadnya.webp",
     "photoSource": "https://indonesiakaya.com/pustaka-indonesia/museum-yadnya-mengabadikan-lima-dimensi-spiritual-masyarakat-hindu-bali/",
     "source": "https://sita.badungkab.go.id/destinasi/daya-tarik-pura-taman-ayun-yang-menjadi-warisan-budaya-unesco-di-desa-wisata-mengwi",
-    "manager": "UPT Museum Yadnya berada di bawah Dinas Kebudayaan Kabupaten Badung."
+    "manager": "UPT Museum Yadnya mengelola koleksi milik Pemerintah Kabupaten Badung bersama Dinas Kebudayaan Kabupaten Badung.",
+    "managerSource": "https://museum.kemenbud.go.id/museum/profile/uptd%2Bmuseum%2Byadnya",
+    "history": "Museum dirintis pada 1974 sebagai bagian dari Mandala Wisata Mengwi dan dibuka pada 1979. Koleksinya dihimpun untuk menjaga benda budaya yang berkaitan dengan upacara daur hidup.",
+    "detailPhoto": {
+      "image": "/images/sekitar/museum-manusa-yadnya-detail.webp",
+      "caption": "Busana upacara dalam lemari pamer Museum Manusa Yadnya",
+      "source": "https://www.tripadvisor.com/Attraction_Review-g1025508-d7043505-Reviews-Manusa_Yadnya_Museum-Mengwi_Bali.html"
+    }
   },
   {
     "slug": "the-ogoh-ogoh-bali-museum",
@@ -131,7 +146,14 @@ export const places: Place[] = [
     "image": "/images/sekitar/the-ogoh-ogoh-bali-museum.webp",
     "photoSource": "https://theperpetualsaturday.com/ogoh-ogoh-bali-museum/",
     "source": "https://budayabali.com/the-ogoh-ogoh-bali-museum-integrating-with-balinese-culture-through-meaningful-art-exhibitions",
-    "fee": "Galeri menerima sumbangan pengunjung."
+    "fee": "Galeri menerima sumbangan pengunjung.",
+    "manager": "Seniman Mengwi I Ketut Nuada mendirikan dan mengelola galeri ini.",
+    "managerSource": "https://budayabali.com/the-ogoh-ogoh-bali-museum-integrating-with-balinese-culture-through-meaningful-art-exhibitions",
+    "detailPhoto": {
+      "image": "/images/sekitar/the-ogoh-ogoh-bali-museum-detail.webp",
+      "caption": "Figur ogoh-ogoh di ruang pamer galeri Mengwi",
+      "source": "https://budayabali.com/the-ogoh-ogoh-bali-museum-integrating-with-balinese-culture-through-meaningful-art-exhibitions"
+    }
   },
   {
     "slug": "tanah-lot",
@@ -157,7 +179,9 @@ export const places: Place[] = [
     "image": "/images/sekitar/tanah-lot.webp",
     "photoSource": "https://commons.wikimedia.org/wiki/File%3ATanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-01.jpg",
     "source": "https://www.indonesia.travel/id/id/destination/bali-nusa-tenggara/bali/tanah-lot",
-    "fee": "Tarif wisatawan domestik yang dicantumkan Indonesia Travel: Rp30.000 untuk dewasa dan Rp20.000 untuk anak usia 5–10 tahun. Untuk wisatawan mancanegara: Rp75.000 untuk dewasa dan Rp40.000 untuk anak."
+    "fee": "Tarif wisatawan domestik yang dicantumkan Indonesia Travel: Rp30.000 untuk dewasa dan Rp20.000 untuk anak usia 5–10 tahun. Untuk wisatawan mancanegara: Rp75.000 untuk dewasa dan Rp40.000 untuk anak.",
+    "manager": "Pemerintah Kabupaten Tabanan dan Desa Adat Beraban menjadi pihak yang menentukan pengaturan kawasan wisata Tanah Lot.",
+    "managerSource": "https://www.balipost.com/news/2026/08/31/577877/Kerja-Sama-Tanah-Lot-Berakhir...html"
   },
   {
     "slug": "bali-botanic-garden",
@@ -184,7 +208,10 @@ export const places: Place[] = [
     "photoSource": "https://travel.kompas.com/read/2022/05/29/090900127/kebun-raya-bedugul-bali-ada-pohon-berusia-lebih-dari-100-tahun?page=all",
     "source": "https://kebunraya.id/r/bali/visitor-center",
     "hours": "Senin–Jumat 08.00–16.00 WITA. Sabtu, Minggu dan hari libur nasional 08.00–17.00 WITA.",
-    "fee": "Tiket reguler Rp15.500 pada hari kerja, Rp25.500 pada akhir pekan dan hari libur nasional."
+    "fee": "Tiket reguler Rp15.500 pada hari kerja, Rp25.500 pada akhir pekan dan hari libur nasional.",
+    "manager": "PT Mitra Natura Raya menjalankan layanan wisata dalam kemitraan pengelolaan kebun raya bersama BRIN.",
+    "managerSource": "https://www.mitranaturaraya.com/post/mitra-natura-raya-menerima-audiensi-dari-pemerintah-kota-kendari-dalam-tata-kelola-kebun-raya",
+    "history": "Kebun Eka Karya dibuka pada 1959 sebagai lembaga konservasi, dengan lokasi pegunungan yang mendukung koleksi flora dataran tinggi."
   },
   {
     "slug": "ulun-danu-beratan",
@@ -209,7 +236,10 @@ export const places: Place[] = [
     "caption": "Pura Ulun Danu Beratan di Candikuning",
     "image": "/images/sekitar/ulun-danu-beratan.webp",
     "photoSource": "https://www.yogawithelodie.com/post/bali-your-travel-guide-for-the-island-of-gods",
-    "source": "https://www.yogawithelodie.com/post/bali-your-travel-guide-for-the-island-of-gods"
+    "source": "https://www.yogawithelodie.com/post/bali-your-travel-guide-for-the-island-of-gods",
+    "manager": "PT Ulun Danu Beratan Lestari mengelola kunjungan dan tiket di kawasan wisata danau dan pura.",
+    "managerSource": "https://www.detik.com/bali/wisata/d-8541934/tiket-masuk-ulun-danu-beratan-naik-mulai-1-juli-2026-segini-harganya",
+    "fee": "Tarif domestik dewasa Rp50.000 berlaku sejak 1 Juli 2026 menurut pengumuman pengelola yang dilaporkan detikBali."
   },
   {
     "slug": "lake-buyan",
@@ -234,7 +264,9 @@ export const places: Place[] = [
     "caption": "Danau Buyan di Pancasari",
     "image": "/images/sekitar/lake-buyan.webp",
     "photoSource": "https://dsightphotography.blogspot.com/2010/04/buyan-lake.html",
-    "source": "https://dsightphotography.blogspot.com/2010/04/buyan-lake.html"
+    "source": "https://dsightphotography.blogspot.com/2010/04/buyan-lake.html",
+    "manager": "Balai KSDA Bali mengelola kawasan konservasi Taman Wisata Alam Danau Buyan–Danau Tamblingan.",
+    "managerSource": "https://ksdae.kehutanan.go.id/balai-ksda-tn/balai-ksda-bali/"
   },
   {
     "slug": "lake-tamblingan",
@@ -259,7 +291,10 @@ export const places: Place[] = [
     "caption": "Danau Tamblingan di Munduk",
     "image": "/images/sekitar/lake-tamblingan.webp",
     "photoSource": "https://balinewsweek.id/wisata-danau-di-bali-eksplorasi-alam-dan-budaya-dalam-satu-destinasi/",
-    "source": "https://balinewsweek.id/wisata-danau-di-bali-eksplorasi-alam-dan-budaya-dalam-satu-destinasi/"
+    "source": "https://balinewsweek.id/wisata-danau-di-bali-eksplorasi-alam-dan-budaya-dalam-satu-destinasi/",
+    "manager": "Balai KSDA Bali mengelola kawasan konservasi Taman Wisata Alam Danau Buyan–Danau Tamblingan.",
+    "managerSource": "https://ksdae.kehutanan.go.id/balai-ksda-tn/balai-ksda-bali/",
+    "history": "Danau berada di bagian utara lereng Gunung Lesung. Cekungan tempat air terkumpul merupakan bagian dari bentang kaldera dataran tinggi Bali."
   },
   {
     "slug": "jatiluwih",
@@ -285,8 +320,9 @@ export const places: Place[] = [
     "image": "/images/sekitar/jatiluwih.webp",
     "photoSource": "https://commons.wikimedia.org/wiki/File%3AJatiluwih_rice_terraces.jpg",
     "source": "https://jatiluwih.id/id/layanan-loket-tiket/",
-    "manager": "Manajemen Daya Tarik Wisata Jatiluwih menetapkan layanan tiket dan mengatur akses wisata ke jalur sawah.",
-    "fee": "Tiket wisata mencakup penggunaan jalur trekking. Lihat tarif resmi dan opsi pembayaran sebelum tiba melalui situs pengelola."
+    "manager": "Manajemen Daya Tarik Wisata Jatiluwih mengatur layanan pengunjung dan akses jalur. Subak menjalankan tata air pertanian di petak yang masih digarap.",
+    "fee": "Tiket wisata mencakup penggunaan jalur trekking. Lihat tarif resmi dan opsi pembayaran sebelum tiba melalui situs pengelola.",
+    "managerSource": "https://jatiluwih.id/id/layanan-loket-tiket/"
   },
   {
     "slug": "pura-luhur-batukaru",
@@ -311,7 +347,9 @@ export const places: Place[] = [
     "caption": "Pura Luhur Batukaru di Wongaya Gede",
     "image": "/images/sekitar/pura-luhur-batukaru.webp",
     "photoSource": "https://roadtripsandsuitcases.com/bali-pura-luhur-batukaru-temple/",
-    "source": "https://roadtripsandsuitcases.com/bali-pura-luhur-batukaru-temple/"
+    "source": "https://roadtripsandsuitcases.com/bali-pura-luhur-batukaru-temple/",
+    "manager": "Pengempon Pura Luhur Batukau turut menjaga pura dan akses persembahyangan di Wongaya Gede.",
+    "managerSource": "https://ppid.tniad.mil.id/index.php/i/33267/sinergi-tni-dan-instansi-terkait-bersihkan-pohon-tumbang-di-jalur-utama-pura-luhur-batukau"
   },
   {
     "slug": "museum-subak-tabanan",
@@ -337,7 +375,9 @@ export const places: Place[] = [
     "image": "/images/sekitar/museum-subak-tabanan.webp",
     "photoSource": "https://www.indonesia.travel/gb/en/destination/bali-nusa-tenggara/bali/uptd-museum-subak/",
     "source": "https://museum.kemenbud.go.id/museum/profile/uptd%2Bmuseum%2Bsubak",
-    "manager": "Dinas Kebudayaan Kabupaten Tabanan mengelola museum milik Pemerintah Kabupaten Tabanan."
+    "manager": "Dinas Kebudayaan Kabupaten Tabanan mengelola UPTD Museum Subak, museum milik pemerintah kabupaten.",
+    "managerSource": "https://museum.kemenbud.go.id/museum/profile/uptd%2Bmuseum%2Bsubak",
+    "history": "Museum diresmikan pada 13 Oktober 1981. Tabanan dipilih karena luasnya persawahan dan peran subak dalam kehidupan pertanian setempat."
   },
   {
     "slug": "bali-butterfly-park-tabanan",
@@ -362,7 +402,9 @@ export const places: Place[] = [
     "caption": "Bali Butterfly Park Tabanan di Wanasari",
     "image": "/images/sekitar/bali-butterfly-park-tabanan.webp",
     "photoSource": "https://bali.pikiran-rakyat.com/bali/pr-3758674176/inilah-butterfly-park-di-tabanan-taman-kupu-kupu-yang-cantik-jadi-wisata-viral-di-bali",
-    "source": "https://bali.pikiran-rakyat.com/bali/pr-3758674176/inilah-butterfly-park-di-tabanan-taman-kupu-kupu-yang-cantik-jadi-wisata-viral-di-bali"
+    "source": "https://izaa.org/id/anggota/Bali",
+    "manager": "PT Kupu-Kupu Taman Lestari tercatat sebagai perusahaan penangkaran satwa di alamat taman Wanasari.",
+    "managerSource": "https://web-api.bps.go.id/download.php?f=9B9gv0IFbGNjwY8EJh5+gmpKRXBWYlp4MERRNnprNnhxc05mQlpYelNZdENYMUllV1plKzVlS3NjWGhoMXcyODRMTjhtalNOWnBRUnpFUTkraXc4cWNSbGsxUnpzdlVvNE1NU3pGMHhzSFl1RnFDL2c3Y2hoSWxjNldQSlRwNW1KaFAwRkdaRCtWY2diR29UQVYyZ1MwSjRNNzZaWFNPLzh3RUdPS0hFNDZIR3RxdUdSVnVkUmF0S0pla0RUWXd3TmU0dW1TaVBCcFpwNHM5ZThzVGpnSzZyWHo4eTQzallsSWVBczVQV1lUNmxIQzVVOUZ6R1c1dEFYTEJ2dHZ5QTdjdGVzaUtnc1gvWUc0ck9naVpvUTdmeGNObzRNRUpaaU1WMmxRPT0%3D#page=43"
   },
   {
     "slug": "leke-leke-waterfall-bali",
@@ -387,7 +429,10 @@ export const places: Place[] = [
     "caption": "Air Terjun Leke Leke di Antapan",
     "image": "/images/sekitar/leke-leke-waterfall-bali.webp",
     "photoSource": "https://www.world-of-waterfalls.com/waterfalls/asia-leke-leke-waterfall/",
-    "source": "https://www.world-of-waterfalls.com/waterfalls/asia-leke-leke-waterfall/"
+    "source": "https://www.world-of-waterfalls.com/waterfalls/asia-leke-leke-waterfall/",
+    "manager": "Tim pengelola Leke-Leke Waterfall mengurus tiket dan fasilitas di pintu wisata Antapan.",
+    "managerSource": "https://pantaubali.com/2023/11/12/bak-surga-tersembunyi-air-terjun-leke-leke-dikunjungi-ratusan-wisatawan-asing-tiap-hari/",
+    "history": "Kunjungan ke Leke-Leke mulai beroperasi pada 2017. Nama tempat mengacu pada lika-liku perjalanan untuk mencapai air terjun dari desa."
   },
   {
     "slug": "bali-museum-denpasar",
@@ -412,7 +457,9 @@ export const places: Place[] = [
     "caption": "Museum Bali di Jl. Mayor Wisnu",
     "image": "/images/sekitar/bali-museum-denpasar.webp",
     "photoSource": "https://www.hotels.com/go/indonesia/museum-negeri-propinsi-bali",
-    "source": "https://www.hotels.com/go/indonesia/museum-negeri-propinsi-bali"
+    "source": "https://www.hotels.com/go/indonesia/museum-negeri-propinsi-bali",
+    "manager": "Dinas Kebudayaan Provinsi Bali mengelola museum di Jalan Mayor Wisnu ini.",
+    "managerSource": "https://www.detik.com/bali/wisata/d-8610972/museum-bali-etalase-kebudayaan-pulau-dewata"
   },
   {
     "slug": "bajra-sandhi-monument",
@@ -437,7 +484,9 @@ export const places: Place[] = [
     "caption": "Bajra Sandhi Monument di Renon",
     "image": "/images/sekitar/bajra-sandhi-monument.webp",
     "photoSource": "https://wanderon.in/blogs/denpasar-city-in-bali",
-    "source": "https://wanderon.in/blogs/denpasar-city-in-bali"
+    "source": "https://wanderon.in/blogs/denpasar-city-in-bali",
+    "manager": "UPTD Monumen Perjuangan Rakyat Bali berada di bawah Dinas Kebudayaan Provinsi Bali dan menangani monumen di Renon.",
+    "managerSource": "https://disbud.baliprov.go.id/kepegawaian/"
   },
   {
     "slug": "lapangan-puputan-badung",
@@ -462,7 +511,10 @@ export const places: Place[] = [
     "caption": "Lapangan Puputan Badung di Dangin Puri",
     "image": "/images/sekitar/lapangan-puputan-badung.webp",
     "photoSource": "https://ebooks.denpasartourism.com/lapangan-i-gusti-ngurah-made-agung/",
-    "source": "https://ebooks.denpasartourism.com/lapangan-i-gusti-ngurah-made-agung/"
+    "source": "https://ebooks.denpasartourism.com/lapangan-i-gusti-ngurah-made-agung/",
+    "manager": "DLHK Kota Denpasar menangani kebersihan fasilitas toilet umum di lapangan dengan bantuan relawan.",
+    "managerSource": "https://rri.co.id/denpasar/regional/2142710/contact.html",
+    "history": "Nama resmi lapangan mengenang I Gusti Ngurah Made Agung, Raja Badung yang memerintah sampai peristiwa Puputan 1906."
   },
   {
     "slug": "pasar-badung",
@@ -488,7 +540,8 @@ export const places: Place[] = [
     "image": "/images/sekitar/pasar-badung.webp",
     "photoSource": "https://denpasartourism.com/en/article/wisata-pasar-tradisional-badung",
     "source": "https://denpasartourism.com/en/article/wisata-pasar-tradisional-badung",
-    "manager": "Perumda Pasar Sewakadarma Kota Denpasar mengelola unit Pasar Badung."
+    "manager": "Perumda Pasar Sewakadarma Kota Denpasar mengelola unit Pasar Badung.",
+    "managerSource": "https://ipkd.denpasarkota.go.id/uploads/2/2025-11/laporan_keuangan_bumd_denpasar_2024_1_compressed.pdf#page=55"
   },
   {
     "slug": "pasar-kumbasari",
@@ -514,7 +567,8 @@ export const places: Place[] = [
     "image": "/images/sekitar/pasar-kumbasari.webp",
     "photoSource": "https://authentic-indonesia.com/activities/traditional-markets/",
     "source": "https://authentic-indonesia.com/activities/traditional-markets/",
-    "manager": "Perumda Pasar Sewakadarma Kota Denpasar mencatat operasional Kumbasari Malam sebagai unit pasar."
+    "manager": "Pasar Kumbasari tercantum dalam daftar pasar kota yang dikelola perusahaan daerah pasar Denpasar.",
+    "managerSource": "https://ppid.denpasarkota.go.id/files/resource/DATA%20PASAR%20DESA%20YANG%20SUDAH%20DIREVITALISASI%20PEMERINTAH%20KOTA%20DENPASAR.pdf#page=10"
   },
   {
     "slug": "taman-werdhi-budaya-art-centre-bali",
@@ -539,7 +593,9 @@ export const places: Place[] = [
     "caption": "Taman Werdhi Budaya (Art Centre) di Jl. Nusa Indah",
     "image": "/images/sekitar/taman-werdhi-budaya-art-centre-bali.webp",
     "photoSource": "https://www.nowbali.co.id/taman-werdhi-budaya-art-centre-bali/",
-    "source": "https://www.nowbali.co.id/taman-werdhi-budaya-art-centre-bali/"
+    "source": "https://www.nowbali.co.id/taman-werdhi-budaya-art-centre-bali/",
+    "manager": "UPTD Taman Budaya berada di bawah Dinas Kebudayaan Provinsi Bali dan menangani fasilitas Taman Budaya.",
+    "managerSource": "https://disbud.baliprov.go.id/kepegawaian/"
   },
   {
     "slug": "pura-jagatnatha-denpasar",
@@ -564,7 +620,10 @@ export const places: Place[] = [
     "caption": "Pura Jagatnatha Denpasar di Jl. Mayor Wisnu",
     "image": "/images/sekitar/pura-jagatnatha-denpasar.webp",
     "photoSource": "https://www.holidayguru.ch/reisemagazin/denpasar-bali/",
-    "source": "https://www.holidayguru.ch/reisemagazin/denpasar-bali/"
+    "source": "https://www.holidayguru.ch/reisemagazin/denpasar-bali/",
+    "manager": "Pengurus Pura Agung Jagatnatha mengelola dana kegiatan pura dan kebutuhan upacaranya.",
+    "managerSource": "https://ebooks.denpasartourism.com/pura-agung-jagatnata/",
+    "history": "Pembangunan pura di pusat kota disetujui pada 1963. Letaknya berbatasan dengan kawasan museum dan lapangan Puputan."
   },
   {
     "slug": "puri-saren-agung-ubud",
@@ -589,7 +648,10 @@ export const places: Place[] = [
     "caption": "Puri Saren Agung Ubud di Jl. Raya Ubud",
     "image": "/images/sekitar/puri-saren-agung-ubud.webp",
     "photoSource": "https://www.indonesia.travel/gb/en/destination/bali-nusa-tenggara/bali/istana-ubud/",
-    "source": "https://www.indonesia.travel/gb/en/destination/bali-nusa-tenggara/bali/istana-ubud/"
+    "source": "https://www.asianinstituteofresearch.org/id/ETQRarchives/architectural-adaptation-strategy-of-puri-agung-ubud%2C-an-effort-to-preserve-cultural-heritage",
+    "history": "Letaknya pada simpang utama Ubud mencerminkan kedudukan puri sebagai pusat pemerintahan dan orientasi tata ruang desa pada masanya.",
+    "manager": "Puri Saren menangani penyelenggaraan pertunjukan tari di lingkungan puri.",
+    "managerSource": "https://ojs.unud.ac.id/index.php/destinasipar/article/download/55690/32886/#page=3"
   },
   {
     "slug": "pura-taman-saraswati-ubud",
@@ -614,7 +676,10 @@ export const places: Place[] = [
     "caption": "Pura Taman Saraswati Ubud di Jl. Kajeng",
     "image": "/images/sekitar/pura-taman-saraswati-ubud.webp",
     "photoSource": "https://www.oovatu.com/voyages/asie/indonesie/guide/dossiers/les-plus-beaux-temples-de-bali",
-    "source": "https://www.oovatu.com/voyages/asie/indonesie/guide/dossiers/les-plus-beaux-temples-de-bali"
+    "source": "https://repository.stipram.ac.id/1637/3/ABSTRAK_1.pdf#page=1",
+    "history": "Pendirian pura terkait dengan perintah Cokorda Gede Agung Sukawati dari keluarga kerajaan Ubud.",
+    "manager": "Puri Saraswati tercatat sebagai pengelola pertunjukan tari di panggung Water Palace.",
+    "managerSource": "https://ojs.unud.ac.id/index.php/destinasipar/article/download/55690/32886/#page=3"
   },
   {
     "slug": "sacred-monkey-forest-sanctuary-ubud",
@@ -641,7 +706,9 @@ export const places: Place[] = [
     "photoSource": "https://pixnio.com/media/tourist-attraction-tourism-staircase-asia-indonesia",
     "source": "https://monkeyforestubud.com/visit/",
     "hours": "Setiap hari 09.00–18.00 WITA. Pintu masuk terakhir pukul 17.00 WITA.",
-    "fee": "Rp130.000 untuk dewasa dan Rp100.000 untuk anak menurut laman resmi kunjungan."
+    "fee": "Rp130.000 untuk dewasa dan Rp100.000 untuk anak menurut laman resmi kunjungan.",
+    "manager": "Desa Adat Padangtegal mengelola kawasan wisata melalui manajemen khusus untuk hutan dan jalur pengunjung.",
+    "managerSource": "https://ejournal.warmadewa.ac.id/index.php/wmbj/article/download/1645/1187#page=3"
   },
   {
     "slug": "agung-rai-museum-of-art",
@@ -667,7 +734,14 @@ export const places: Place[] = [
     "image": "/images/sekitar/agung-rai-museum-of-art.webp",
     "photoSource": "https://www.armabali.com/museum/",
     "source": "https://www.armabali.com/museum/",
-    "manager": "Yayasan ARMA mengelola koleksi dan kegiatan pelestarian seni museum."
+    "manager": "Yayasan ARMA mengelola koleksi dan kegiatan pelestarian seni museum.",
+    "managerSource": "https://www.armabali.com/museum/",
+    "history": "Museum dibuka pada 9 Juni 1996. Koleksi yang tumbuh dari prakarsa Agung Rai mempertemukan lukisan klasik Kamasan, karya Batuan serta seni Indonesia dan internasional.",
+    "detailPhoto": {
+      "image": "/images/sekitar/agung-rai-museum-of-art-detail.webp",
+      "caption": "Bangunan Museum ARMA di Pengosekan",
+      "source": "https://www.armabali.com/museum/"
+    }
   },
   {
     "slug": "neka-art-museum",
@@ -692,7 +766,9 @@ export const places: Place[] = [
     "caption": "Neka Art Museum di Jl. Raya Sanggingan",
     "image": "/images/sekitar/neka-art-museum.webp",
     "photoSource": "https://www.indonesia.travel/sa/ar/destination/bali-nusa-tenggara/bali/neka-art-museum/",
-    "source": "https://www.indonesia.travel/sa/ar/destination/bali-nusa-tenggara/bali/neka-art-museum/"
+    "source": "https://www.indonesia.travel/sa/ar/destination/bali-nusa-tenggara/bali/neka-art-museum/",
+    "manager": "Yayasan Dharma Seni Ubud Gianyar memiliki dan mengelola museum yang didirikan Pande Wayan Suteja Neka.",
+    "managerSource": "https://museum.kemenbud.go.id/museum/profile/neka%20art%20museum"
   },
   {
     "slug": "blanco-renaissance-museum",
@@ -717,7 +793,10 @@ export const places: Place[] = [
     "caption": "Blanco Renaissance Museum di Jl. Raya Campuhan",
     "image": "/images/sekitar/blanco-renaissance-museum.webp",
     "photoSource": "https://onbali.com/ubud/best-ubud-shopping/",
-    "source": "https://onbali.com/ubud/best-ubud-shopping/"
+    "source": "https://onbali.com/ubud/best-ubud-shopping/",
+    "manager": "Yayasan Museum Kebangkitan Blanco mengelola museum dan koleksinya.",
+    "managerSource": "https://museum.kemenbud.go.id/museum/profile/the%2Bblanco%2Brenaissance%2Bmuseum",
+    "history": "Arsitektur galeri memadukan unsur Spanyol dan Bali, dua latar yang juga berhubungan dengan kehidupan Antonio Blanco dan keluarganya."
   },
   {
     "slug": "museum-puri-lukisan",
@@ -745,7 +824,14 @@ export const places: Place[] = [
     "source": "https://purilukisanmuseum.com/museum-puri-lukisan.html",
     "hours": "Laman resmi museum mencantumkan 09.00–18.00 WITA setiap hari.",
     "fee": "Laman resmi mencantumkan Rp95.000 per dewasa. Anak di bawah 15 tahun yang didampingi orang dewasa mendapat akses gratis untuk kunjungan perorangan.",
-    "manager": "Yayasan Ratna Wartha memiliki dan mengelola museum."
+    "manager": "Yayasan Ratna Wartha memiliki dan mengelola Museum Puri Lukisan.",
+    "managerSource": "https://museum.kemenbud.go.id/museum/profile/Museum%20Puri%20Lukisan",
+    "history": "Museum yang dirintis Rudolf Bonnet diresmikan pada 31 Januari 1956. Koleksi awalnya tumbuh dari sumbangan karya Bonnet dan para seniman lain.",
+    "detailPhoto": {
+      "image": "/images/sekitar/museum-puri-lukisan-detail.webp",
+      "caption": "Gerbang galeri Museum Puri Lukisan",
+      "source": "https://www.purilukisanmuseum.com/museum-puri-lukisan.html"
+    }
   },
   {
     "slug": "campuhan-ridge-walk",
@@ -795,7 +881,9 @@ export const places: Place[] = [
     "caption": "Goa Gajah Bali di Bedulu",
     "image": "/images/sekitar/goa-gajah-bali.webp",
     "photoSource": "https://4travel.jp/travelogue/11556241",
-    "source": "https://4travel.jp/travelogue/11556241"
+    "source": "https://4travel.jp/travelogue/11556241",
+    "manager": "Dinas Pariwisata bekerja bersama pengelola objek wisata dan masyarakat Desa Adat Bedulu dalam tata kelola kunjungan dan pendapatan wisata.",
+    "managerSource": "https://ejournal.unhi.ac.id/index.php/HAK/article/download/8239/3888#page=10"
   },
   {
     "slug": "tirta-empul-bali",
@@ -820,7 +908,9 @@ export const places: Place[] = [
     "caption": "Tirta Empul Bali di Manukaya",
     "image": "/images/sekitar/tirta-empul-bali.webp",
     "photoSource": "https://outerlandstravel.com/3-days-in-ubud/",
-    "source": "https://outerlandstravel.com/3-days-in-ubud/"
+    "source": "https://outerlandstravel.com/3-days-in-ubud/",
+    "manager": "Desa Adat Manukaya Let menyungsung pura dan berperan dalam pengelolaan bersama pemerintah daerah.",
+    "managerSource": "https://journal.ilmudata.co.id/index.php/ijmst/article/download/12769/9304#page=4"
   },
   {
     "slug": "gunung-kawi-tampaksiring",
@@ -845,7 +935,10 @@ export const places: Place[] = [
     "caption": "Candi Tebing Gunung Kawi di Tampaksiring",
     "image": "/images/sekitar/gunung-kawi-tampaksiring.webp",
     "photoSource": "https://foto.bisnis.com/view/20230205/1624942/wisata-candi-gunung-kawi",
-    "source": "https://foto.bisnis.com/view/20230205/1624942/wisata-candi-gunung-kawi"
+    "source": "https://repositori.kemendikdasmen.go.id/7690/1/ALBUM%20PENINGGALAN%20SEJARAH%20DAN%20PURBAKALA.pdf#page=88",
+    "history": "Candi tebing di lembah Pakerisan berasal dari sekitar abad ke-11. Kelompok pahatan dan ceruk tersebar di kedua sisi lembah.",
+    "manager": "Desa Adat Penaka mengelola kunjungan ke candi tebing di bawah pembinaan Pemerintah Kabupaten Gianyar.",
+    "managerSource": "https://download.garuda.kemdikbud.go.id/article.php?article=3242833&val=28400#page=5"
   },
   {
     "slug": "tegenungan-waterfall",
@@ -870,7 +963,9 @@ export const places: Place[] = [
     "caption": "Air Terjun Tegenungan di Kemenuh",
     "image": "/images/sekitar/tegenungan-waterfall.webp",
     "photoSource": "https://nativeindonesia.com/air-terjun-tegenungan/",
-    "source": "https://nativeindonesia.com/air-terjun-tegenungan/"
+    "source": "https://nativeindonesia.com/air-terjun-tegenungan/",
+    "manager": "Desa Adat Tegenungan menangani pengembangan desa wisata. Kunjungan air terjun ditangani pengelola lokasi yang berbadan usaha.",
+    "managerSource": "https://www.ejournal.warmadewa.ac.id/index.php/undagi/article/download/1488/1205/6066#page=34"
   },
   {
     "slug": "tegallalang-rice-terrace",
@@ -895,7 +990,9 @@ export const places: Place[] = [
     "caption": "Teras Sawah Ceking di Ceking",
     "image": "/images/sekitar/tegallalang-rice-terrace.webp",
     "photoSource": "https://unsplash.com/photos/green-rice-field-in-a-hill-during-daytime-a10GIv3UBq4",
-    "source": "https://unsplash.com/photos/green-rice-field-in-a-hill-during-daytime-a10GIv3UBq4"
+    "source": "https://unsplash.com/photos/green-rice-field-in-a-hill-during-daytime-a10GIv3UBq4",
+    "manager": "Desa Adat Tegallalang membentuk Badan Pengelola Objek Wisata Ceking untuk mengurus daya tarik wisata di teras sawah.",
+    "managerSource": "https://p3m.ppb.ac.id/wp-content/uploads/2025/01/PROCEEDING-INSPIRE-2024.pdf#page=292"
   },
   {
     "slug": "pura-batuan-bali",
@@ -920,13 +1017,16 @@ export const places: Place[] = [
     "caption": "Pura Puseh dan Desa Batuan di Batuan",
     "image": "/images/sekitar/pura-batuan-bali.webp",
     "photoSource": "https://www.celebritycruises.com/blog/what-is-bali-known-for",
-    "source": "https://www.celebritycruises.com/blog/what-is-bali-known-for"
+    "source": "https://www.celebritycruises.com/blog/what-is-bali-known-for",
+    "manager": "Pura Puseh merupakan pura Desa Adat Batuan. Masyarakat adat menjaga peninggalan suci yang ditempatkan di kompleks ini.",
+    "managerSource": "https://batuan.desa.id/profile-desa/sejarah-desa",
+    "history": "Prasasti Baturan bertarikh 944 Saka atau 1022 Masehi disimpan dan disucikan di Pura Puseh."
   },
   {
     "slug": "bali-bird-park",
     "name": "Bali Bird Park",
     "mapName": "Bali Bird Park",
-    "location": "Singapadu, Sukawati, Gianyar",
+    "location": "Jl. Serma Cok Ngurah Gambir, Singapadu, Sukawati, Gianyar",
     "group": "Ubud dan Gianyar",
     "kind": "Taman burung",
     "duration": "90–150 menit",
@@ -947,6 +1047,9 @@ export const places: Place[] = [
     "photoSource": "https://commons.wikimedia.org/wiki/File%3ABali_Bird_Park.jpg",
     "source": "https://www.balibirdpark.com/find-us/",
     "hours": "Taman buka setiap hari. Lihat jadwal sesi harian di situs Bali Bird Park.",
-    "fee": "Pilih tanggal, kategori tiket dan penawaran yang berlaku melalui situs taman atau loket resmi."
+    "fee": "Pilih tanggal, kategori tiket dan penawaran yang berlaku melalui situs taman atau loket resmi.",
+    "manager": "PT Taman Burung Citra Bali Internasional mengembangkan taman sebagai fasilitas rekreasi, konservasi dan edukasi.",
+    "managerSource": "https://repository.ipb.ac.id/handle/123456789/14869",
+    "history": "Bali Bird Park diresmikan pada 24 Oktober 1995 di Singapadu."
   }
 ];
