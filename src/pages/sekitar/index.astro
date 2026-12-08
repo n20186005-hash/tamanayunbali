@@ -1,0 +1,32 @@
+---
+import Nearby from '../../layouts/Nearby.astro';
+import { places, groups } from '../../data/nearby';
+---
+<Nearby title="Tempat menarik di sekitar Pura Taman Ayun" description="Pilih tujuan lanjutan dari Mengwi ke Tabanan, Bedugul, Denpasar, Ubud dan Gianyar. Setiap panduan dilengkapi foto dan peta lokasi.">
+  <div class="bg-[#20251f] py-16 text-[#f7efe0]">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <h1 class="text-4xl font-bold sm:text-6xl">Tempat menarik di sekitar Pura Taman Ayun</h1>
+      <p class="mt-6 max-w-2xl leading-7">Pilih satu kawasan untuk perjalanan lanjutan dari Mengwi. Gunakan foto, titik peta, dan saran kunjungan di setiap panduan untuk menyusun rute.</p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl space-y-14 px-5 py-16 lg:px-8">
+    {groups.map(group => (
+      <section>
+        <h2 class="mb-6 text-3xl font-bold">{group}</h2>
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {places.filter(place => place.group === group).map(place => (
+            <li class="border border-[#20251f]/15 bg-[#f3ead8]">
+              <a class="block h-full" href={`/sekitar/${place.slug}/`}>
+                <img src={place.image} alt={place.caption} loading="lazy" class="aspect-[3/2] w-full object-cover" />
+                <div class="p-5">
+                  <h3 class="text-2xl font-bold">{place.name}</h3>
+                  <p class="mt-2 leading-6">{place.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Nearby>
