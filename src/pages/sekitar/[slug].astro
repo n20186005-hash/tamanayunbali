@@ -2,6 +2,7 @@
 import Nearby from '../../layouts/Nearby.astro';
 import { places } from '../../data/nearby';
 import type { Place } from '../../data/nearby';
+import { operations } from '../../data/nearby-operations';
 import { visitDetails } from '../../data/nearby-visit';
 
 export function getStaticPaths() {
@@ -15,6 +16,20 @@ export function getStaticPaths() {
 const { place, details } = Astro.props as { place: Place; details: (typeof visitDetails)[string] };
 const navigateName = place.mapName.includes(place.name) ? place.mapName : place.name;
 const query = `${navigateName}, ${place.location}, Bali, Indonesia`;
+const info = operations[place.slug];
+const hours = info?.hours ?? place.hours;
+const fee = info?.fee ?? place.fee;
+const rating = info?.rating;
+const numbers = new Intl.NumberFormat('id-ID');
+const ratingText = rating && `${numbers.format(rating.score)}/5 · ${numbers.format(rating.count)} ulasan Google`;
+const basicFacts = [
+  ['Nama tempat', place.name],
+  ['Alamat atau titik masuk', place.location + ', Bali, Indonesia'],
+  ['Jenis tujuan', place.kind],
+  ['Wilayah', place.group],
+  ['Alokasi waktu', place.duration],
+  ['Waktu setempat', 'WITA (UTC+8)'],
+];
 const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
 const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(query);
 const nearby = places.filter(other => other.group === place.group && other.slug !== place.slug).slice(0, 4);
@@ -37,7 +52,11 @@ const schema = {
         <a href="/sekitar/" class="text-[#e9d4a6] underline">{place.group}</a>
         <h1 class="mt-4 text-4xl font-bold leading-tight sm:text-6xl">{place.name}</h1>
         <p class="mt-5 text-lg leading-7">{place.summary}</p>
-        <p class="mt-4 text-sm">{place.hours ?? place.location}</p>
+        <div class="mt-4 space-y-2 text-sm">
+          <p>{place.location}, Bali</p>
+          {hours && <p>{hours}</p>}
+          {ratingText && <a class="inline-block underline" href="#ulasan">{ratingText}</a>}
+        </div>
         <div class="mt-6 flex flex-wrap gap-5">
           <a class="bg-[#e9d4a6] px-4 py-3 font-bold text-[#20251f]" href={directions}>Rute ke {place.name}</a>
           <a class="self-center underline" href="#ulasan">Ulasan pengunjung</a>
@@ -50,6 +69,18 @@ const schema = {
     </div>
   </section>
   <div class="mx-auto max-w-4xl space-y-10 px-5 py-14 lg:px-8 [&_h2]:mb-3 [&_h2]:text-3xl [&_h2]:font-bold [&_p]:leading-7">
+    <section>
+      <h2>Jelajahi {place.name}</h2>
+      <p>{place.about}</p>
+    </section>
+    <section>
+      <h2>Saran kunjungan</h2>
+      <p>{place.tip}</p>
+    </section>
+    <section>
+      <h2>Ciri khas tempat</h2>
+      <p>{details.highlights}</p>
+    </section>
     <section class="border-l-4 border-[#d4ad65] bg-[#f3ead8] p-6 sm:p-8" aria-labelledby="tentang">
       <h2 id="tentang">Tentang {place.name}</h2>
       {place.manager && (
@@ -58,39 +89,47 @@ const schema = {
           {place.managerSource && <a class="ml-2 underline" href={place.managerSource}>Sumber</a>}
         </p>
       )}
-      <p>{place.about}</p>
+      {(!place.manager && !place.history) && <p>{details.highlights}</p>}
       {place.history && <p class="mt-3">{place.history}</p>}
     </section>
     <section>
-      <h2>Saran kunjungan</h2>
-      <p>{place.tip}</p>
-    </section>
-    <section>
       <h2>Informasi dasar</h2>
-      <dl class="grid gap-4 bg-[#f3ead8] p-5 sm:grid-cols-3">
-        <div><dt class="font-bold">Lokasi</dt><dd>{place.location}, Bali</dd></div>
-        <div><dt class="font-bold">Jenis tujuan</dt><dd>{place.kind}</dd></div>
-        <div><dt class="font-bold">Alokasi waktu</dt><dd>{place.duration}</dd></div>
-      </dl>
+      <table class="w-full border-collapse text-left">
+        <caption class="sr-only">Informasi praktis {place.name}</caption>
+        <tbody class="divide-y divide-[#20251f]/15">
+          {basicFacts.map(([label, value]) => (
+            <tr><th scope="row" class="w-2/5 bg-[#f3ead8] p-3 align-top">{label}</th><td class="p-3 align-top">{value}</td></tr>
+          ))}
+        </tbody>
+      </table>
     </section>
     <section>
-      <h2>Jam buka dan biaya</h2>
-      <p>{place.hours ?? place.access}</p>
-      {place.fee && <p>{place.fee}</p>}
-      <a class="mt-2 inline-block underline" href={map}>Lihat informasi kunjungan untuk {place.name}</a>
+      <h2>Jam kunjungan</h2>
+      {hours ? <p>{hours}</p> : <p>{place.tip}</p>}
+      <a class="mt-2 inline-block underline" href={info?.hoursSource ?? map}>{hours && info?.hoursSource ? 'Sumber jam kunjungan' : `Lihat jam kunjungan ${place.name}`}</a>
+    </section>
+    <section>
+      <h2>Tiket dan biaya</h2>
+      {fee && <p>{fee}</p>}
+      <a class="mt-2 inline-block underline" href={info?.feeSource ?? map}>{fee && info?.feeSource ? 'Sumber tarif' : `Lihat informasi akses dan tiket ${place.name}`}</a>
     </section>
     <section>
       <h2>Transportasi dari Mengwi</h2>
       <p>{place.transport}</p>
+      <p class="mt-3">{details.routeAdvice}</p>
+      <a class="mt-2 inline-block underline" href={directions}>Bandingkan rute dan waktu tempuh</a>
     </section>
     <section>
-      <h2>Ciri tempat dan detail yang bisa diamati</h2>
+      <h2>Sejarah, arsitektur dan pengalaman utama</h2>
       <p>{details.observation}</p>
     </section>
     <section>
       <h2>Rute jalan kaki</h2>
       <ol class="list-decimal space-y-2 pl-6">{place.route.map(step => <li>{step}</li>)}</ol>
-      <p class="mt-3">{details.routeAdvice}</p>
+    </section>
+    <section>
+      <h2>Yang perlu diperhatikan</h2>
+      <p>{place.access}</p>
     </section>
     <section>
       <h2>Titik foto</h2>
@@ -108,6 +147,9 @@ const schema = {
     </section>
     <section id="ulasan">
       <h2>Ulasan pengunjung</h2>
+      {rating && (
+        <p class="mb-2"><strong>{ratingText}</strong> · <a class="underline" href={rating.source}>Sumber angka</a> · {rating.date}</p>
+      )}
       <p>Buka profil <a class="underline" href={map}>{place.name} di Google Maps</a> untuk melihat skor dan ulasan terbaru.</p>
     </section>
     <section>
@@ -115,6 +157,7 @@ const schema = {
       <div class="divide-y divide-[#20251f]/15 border-y border-[#20251f]/15">
         {[
           details.faq,
+          ...details.extraFaq,
           ['Bagaimana merencanakan waktu kunjungan?', place.tip],
           ['Di mana posisi untuk mengambil foto?', place.photoTip],
           ['Bagaimana cara menuju lokasi dari Mengwi?', place.transport],
@@ -124,7 +167,7 @@ const schema = {
     </section>
     <section class="bg-[#dce9e4] p-6">
       <h2>Peta dan petunjuk arah</h2>
-      <p>{query}</p>
+      <address class="not-italic">{place.location}, Bali, Indonesia</address>
       <a class="underline" href={directions}>Buka rute ke {place.name}</a>
     </section>
     <section>
