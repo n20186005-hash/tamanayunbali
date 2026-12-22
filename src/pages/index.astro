@@ -6,6 +6,7 @@ const siteUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined
 const absoluteOgImage = Astro.site ? new URL('/images/og.webp', Astro.site).href : undefined;
 const mapLink = 'https://maps.app.goo.gl/CA3f8Smjrz2yFwmv9';
 const mapEmbed = 'https://www.google.com/maps?q=-8.5418425,115.1724843&output=embed&hl=id&region=ID';
+const viatorTourLink = 'https://www.viator.com/tours/Kuta/Half-Day-Tour-Tanah-Lot-Sunset-and-Taman-Ayun-Temple-Included-Entrance-Ticket/d22290-164510P46?pid=P00339361&mcid=42383&medium=link&campaign=tamanayunbali-tanah-lot-tour';
 
 // Format nama situs SEO: "Nama Objek + Kota + Panduan Wisata".
 const SITE_NAME = 'Pura Taman Ayun (Taman Ayun Temple) Bali — Panduan Wisata';
@@ -217,6 +218,14 @@ const faqLd = {
             <div><p class="text-xs font-bold uppercase tracking-[.25em] text-[#914733]">Rencana kunjungan</p><h2 class="mt-4 text-5xl font-bold tracking-[-.04em] sm:text-6xl">Praktis, tanpa mengurangi rasa hormat.</h2></div>
             <p class="max-w-md text-sm leading-6 text-[#5d5a51]">Jam, tarif, dan pengaturan lokal dapat berubah. Gunakan informasi bertanggal di bawah sebagai persiapan dan konfirmasi ketentuan saat tiba.</p>
           </div>
+
+          <article class="mt-8 border-l-4 border-[#405740] bg-[#fbf6ec] p-5 sm:p-7" aria-labelledby="tur-taman-ayun">
+            <h3 id="tur-taman-ayun" class="text-2xl font-bold">Tur privat setengah hari ke Taman Ayun dan Tanah Lot</h3>
+            <p class="mt-3 max-w-3xl leading-7">Rute dengan mobil privat dan sopir berbahasa Inggris ini singgah sekitar 1 jam di Pura Taman Ayun dan 2 jam di Tanah Lot. Tiket masuk kedua pura sudah termasuk. Biaya makan di luar harga tur. Periksa cakupan antar-jemput untuk paket yang Anda pilih.</p>
+            <p class="mt-3 max-w-3xl leading-7">Anda juga bisa berkunjung sendiri dan membeli tiket masuk di loket Pura Taman Ayun. Untuk tur ini, pemesanan dan pembayaran dilakukan di Viator.</p>
+            <p id="pengungkapan-afiliasi-tur" class="mt-4 text-sm leading-6 text-[#455047]">Tautan afiliasi. Kami dapat menerima komisi jika Anda memesan melalui tautan ini.</p>
+            <a href={viatorTourLink} rel="sponsored" aria-describedby="pengungkapan-afiliasi-tur" class="mt-2 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#405740] px-5 py-3 text-center font-bold text-white transition hover:bg-[#20251f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#405740] sm:w-auto">Lihat jadwal dan harga di Viator</a>
+          </article>
 
           <div class="mt-10 grid gap-4 lg:grid-cols-3">
             <article class="bg-[#fbf6ec] p-7 lg:row-span-2">
